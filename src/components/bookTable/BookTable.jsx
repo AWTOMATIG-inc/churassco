@@ -1,4 +1,5 @@
 "use client";
+import { pushToDataLayer } from "@/lib/gtm";
 import { useState } from "react";
 import DatePicker from "../DatePicker";
 import TransparentButton from "../TransparentButton";
@@ -6,6 +7,21 @@ import TransparentButton from "../TransparentButton";
 export default function BookTable() {
   const [selectedDate, setSelectedDate] = useState("");
   const [isCustom, setIsCustom] = useState(false);
+  const [guests, setGuests] = useState("1");
+  const [customGuests, setCustomGuests] = useState("");
+  const [time, setTime] = useState("11:00am");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    pushToDataLayer({
+      event: "book_table_submit",
+      booking_guests: isCustom ? customGuests : guests,
+      booking_date: selectedDate,
+      booking_time: time,
+      booking_source: "book_table_page",
+    });
+  }
+
   return (
     <div className="bg-body">
       <div className="container py-20">
@@ -13,7 +29,7 @@ export default function BookTable() {
           book a table
         </h1>
 
-        <form action="#">
+        <form onSubmit={handleSubmit}>
           <div className="grid sm:grid-cols-3 gap-8 justify-center items-end">
             <select
               onChange={(e) => {
@@ -21,6 +37,7 @@ export default function BookTable() {
                   setIsCustom(true);
                 } else {
                   setIsCustom(false);
+                  setGuests(e.target.value);
                 }
               }}
               className={`border-b border-white/40  bg-transparent py-4 focus:outline-none ${
@@ -45,12 +62,17 @@ export default function BookTable() {
             </select>
             <input
               placeholder="Enter number of people"
+              value={customGuests}
+              onChange={(e) => setCustomGuests(e.target.value)}
               className={`border-b border-white/40  bg-transparent py-4 focus:outline-none focus:border-white ${
                 isCustom ? "block" : "hidden"
               }`}
             />
             <DatePicker value={selectedDate} onChange={setSelectedDate} />
-            <select className="border-b border-white/40  bg-transparent py-4 focus:outline-none focus:border-white">
+            <select
+              onChange={(e) => setTime(e.target.value)}
+              className="border-b border-white/40  bg-transparent py-4 focus:outline-none focus:border-white"
+            >
               <option className="text-black" value="11:00am">
                 11:00 am
               </option>
