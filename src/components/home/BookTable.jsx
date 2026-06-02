@@ -1,6 +1,6 @@
 "use client";
 import insideResturaunt from "@/assets/home/inside-resturaunt.webp";
-
+import { pushToDataLayer } from "@/lib/gtm";
 import Image from "next/image";
 import { useState } from "react";
 import DatePicker from "../DatePicker";
@@ -9,6 +9,21 @@ import TransparentButton from "../TransparentButton";
 export default function BookTable() {
   const [selectedDate, setSelectedDate] = useState("");
   const [isCustom, setIsCustom] = useState(false);
+  const [guests, setGuests] = useState("1");
+  const [customGuests, setCustomGuests] = useState("");
+  const [time, setTime] = useState("11:00am");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    pushToDataLayer({
+      event: "book_table_submit",
+      booking_guests: isCustom ? customGuests : guests,
+      booking_date: selectedDate,
+      booking_time: time,
+      booking_source: "home_section",
+    });
+  }
+
   return (
     <div className="container mt-8">
       <div className="bg-dark-brown grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-5 p-5 md:p-10 lg:p-20 ">
@@ -22,9 +37,11 @@ export default function BookTable() {
           <p className="mt-4 mb-8 text-center md:text-left">
             *reservations recommended
           </p>
-          <form action="#" className="flex flex-col gap-8">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <input
               placeholder="Enter number of people"
+              value={customGuests}
+              onChange={(e) => setCustomGuests(e.target.value)}
               className={`border-b border-white/40  bg-transparent py-4 focus:outline-none focus:border-white ${
                 isCustom ? "block" : "hidden"
               }`}
@@ -35,6 +52,7 @@ export default function BookTable() {
                   setIsCustom(true);
                 } else {
                   setIsCustom(false);
+                  setGuests(e.target.value);
                 }
               }}
               className={`border-b border-white/40  bg-transparent py-4 focus:outline-none ${
@@ -59,7 +77,10 @@ export default function BookTable() {
             </select>
 
             <DatePicker value={selectedDate} onChange={setSelectedDate} />
-            <select className="border-b border-white/40  bg-transparent py-4 focus:outline-none">
+            <select
+              onChange={(e) => setTime(e.target.value)}
+              className="border-b border-white/40  bg-transparent py-4 focus:outline-none"
+            >
               <option className="text-black" value="11:00am">
                 11:00 am
               </option>

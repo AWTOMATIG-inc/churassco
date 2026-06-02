@@ -1,6 +1,6 @@
 import homeBanner from "@/assets/banners/home-banner.jpg";
-import ButtonWithBorder from "@/components/ButtonWithBorder";
 import Hero from "@/components/Hero";
+import HeroCTA from "@/components/home/HeroCTA";
 import AudioPlayer from "@/components/home/AudioPlayer";
 import BookTable from "@/components/home/BookTable";
 import BusinessLayout from "@/components/home/BusinessLayout";
@@ -19,11 +19,7 @@ export default function Home() {
             good time great taste
           </h1>
           <div className="mt-5 lg:hidden">
-            <ButtonWithBorder
-              name="Book a table"
-              link={true}
-              href="/book-table"
-            />
+            <HeroCTA />
           </div>
         </div>
       </Hero>
