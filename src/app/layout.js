@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import HeaderContextProvider from "@/context/HeaderContextProvider";
 import { GoogleTagManager } from "@next/third-parties/google";
 import localFont from "next/font/local";
+import { Island_Moments } from "next/font/google";
 import { constructMetadata } from "@/lib/metadata";
 import "swiper/css";
 import "./globals.css";
@@ -11,18 +12,8 @@ import "./globals.css";
 const bernier = localFont({
   src: [
     {
-      path: "../../public/fonts/bernier/BERNIER_Regular.ttf",
+      path: "../../public/fonts/bernier/BERNIER_Regular.woff2",
       weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/bernier/BERNIER_Distressed.ttf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/bernier/BERNIER_Shade.ttf",
-      weight: "600",
       style: "normal",
     },
   ],
@@ -33,22 +24,22 @@ const bernier = localFont({
 const helvetica = localFont({
   src: [
     {
-      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-LightItalic.otf",
+      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-LightItalic.woff2",
       weight: "300",
       style: "italic",
     },
     {
-      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-Regular.otf",
+      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-Medium.otf",
+      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-Medium.woff2",
       weight: "500",
       style: "normal",
     },
     {
-      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-Bold.otf",
+      path: "../../public/fonts/HelveticaNowText/HelveticaNowText-Bold.woff2",
       weight: "600",
       style: "normal",
     },
@@ -60,7 +51,7 @@ const helvetica = localFont({
 const monthoers = localFont({
   src: [
     {
-      path: "../../public/fonts/monthoers/Monthoers.otf",
+      path: "../../public/fonts/monthoers/Monthoers.woff2",
       weight: "400",
       style: "normal",
     },
@@ -69,14 +60,9 @@ const monthoers = localFont({
   display: "swap",
 });
 
-const island = localFont({
-  src: [
-    {
-      path: "../../public/fonts/island/IslandMoments-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+const island = Island_Moments({
+  weight: "400",
+  subsets: ["latin"],
   variable: "--font-island",
   display: "swap",
 });

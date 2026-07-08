@@ -10,6 +10,7 @@ export default function Hero({ children, banner, className = "", altText }) {
           alt={altText || "Churrasco Restaurant Luxury Presentation"}
           priority={true}
           fill
+          sizes="100vw"
           className="object-cover w-full h-full transform scale-105 transition-transform duration-10000 ease-out"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#100303] via-black/40 to-black/60 z-10" />

@@ -1,18 +1,18 @@
-import Breadcrumbs from "@/components/Breadcrumbs";
 import AboutHero from "@/components/about/AboutHero";
-import BrandStory from "@/components/about/BrandStory";
-import Philosophy from "@/components/about/Philosophy";
-import SignatureExperience from "@/components/about/SignatureExperience";
-import ChefStory from "@/components/about/ChefStory";
-import Timeline from "@/components/about/Timeline";
-import CoreValues from "@/components/about/CoreValues";
-import TrustStats from "@/components/about/TrustStats";
-import VisualStorytelling from "@/components/about/VisualStorytelling";
-import GuestTestimonials from "@/components/about/GuestTestimonials";
-import Awards from "@/components/about/Awards";
-import Sustainability from "@/components/about/Sustainability";
-import AboutCTA from "@/components/about/AboutCTA";
 import { constructMetadata } from "@/lib/metadata";
+import dynamic from "next/dynamic";
+
+const BrandStory = dynamic(() => import("@/components/about/BrandStory"), { ssr: true });
+const Philosophy = dynamic(() => import("@/components/about/Philosophy"), { ssr: true });
+const SignatureExperience = dynamic(() => import("@/components/about/SignatureExperience"), { ssr: true });
+const ChefStory = dynamic(() => import("@/components/about/ChefStory"), { ssr: true });
+const Timeline = dynamic(() => import("@/components/about/Timeline"), { ssr: true });
+const CoreValues = dynamic(() => import("@/components/about/CoreValues"), { ssr: true });
+const TrustStats = dynamic(() => import("@/components/about/TrustStats"), { ssr: true });
+const GuestTestimonials = dynamic(() => import("@/components/about/GuestTestimonials"), { ssr: true });
+const Awards = dynamic(() => import("@/components/about/Awards"), { ssr: true });
+const Sustainability = dynamic(() => import("@/components/about/Sustainability"), { ssr: true });
+const AboutCTA = dynamic(() => import("@/components/about/AboutCTA"), { ssr: true });
 
 export const metadata = constructMetadata({
   title: "About Us | Churrasco Restaurant",

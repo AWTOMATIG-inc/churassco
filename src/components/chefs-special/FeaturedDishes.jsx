@@ -59,6 +59,7 @@ export default function FeaturedDishes() {
                   src={churasscoHeritage}
                   alt="Churrasco - Brazilian Flame-Grilled Perfection platter"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-300" />
@@ -186,6 +187,7 @@ export default function FeaturedDishes() {
                   src={specialPlates}
                   alt="Experience Churrasco at Home platter box"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-300" />

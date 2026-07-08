@@ -28,6 +28,7 @@ export default function AboutHero() {
             alt="Authentic Churrasco premium steakhouse atmosphere banner"
             fill
             priority
+            sizes="100vw"
             className="object-cover object-center"
           />
         </motion.div>

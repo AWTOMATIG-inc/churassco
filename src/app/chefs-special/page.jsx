@@ -1,15 +1,16 @@
 import SpecialsHero from "@/components/chefs-special/SpecialsHero";
-import SpecialsPhilosophy from "@/components/chefs-special/SpecialsPhilosophy";
-import FeaturedDishes from "@/components/chefs-special/FeaturedDishes";
-import SeasonalCollection from "@/components/chefs-special/SeasonalCollection";
-import IngredientsStory from "@/components/chefs-special/IngredientsStory";
-import InteractiveMenu from "@/components/chefs-special/InteractiveMenu";
-import ChefRecommendation from "@/components/chefs-special/ChefRecommendation";
-import PairingSuggestions from "@/components/chefs-special/PairingSuggestions";
-import SpecialsTestimonials from "@/components/chefs-special/SpecialsTestimonials";
-import SpecialsCTA from "@/components/chefs-special/SpecialsCTA";
-import Breadcrumbs from "@/components/Breadcrumbs";
 import { constructMetadata } from "@/lib/metadata";
+import dynamic from "next/dynamic";
+
+const SpecialsPhilosophy = dynamic(() => import("@/components/chefs-special/SpecialsPhilosophy"), { ssr: true });
+const FeaturedDishes = dynamic(() => import("@/components/chefs-special/FeaturedDishes"), { ssr: true });
+const SeasonalCollection = dynamic(() => import("@/components/chefs-special/SeasonalCollection"), { ssr: true });
+const IngredientsStory = dynamic(() => import("@/components/chefs-special/IngredientsStory"), { ssr: true });
+const InteractiveMenu = dynamic(() => import("@/components/chefs-special/InteractiveMenu"), { ssr: true });
+const ChefRecommendation = dynamic(() => import("@/components/chefs-special/ChefRecommendation"), { ssr: true });
+const PairingSuggestions = dynamic(() => import("@/components/chefs-special/PairingSuggestions"), { ssr: true });
+const SpecialsTestimonials = dynamic(() => import("@/components/chefs-special/SpecialsTestimonials"), { ssr: true });
+const SpecialsCTA = dynamic(() => import("@/components/chefs-special/SpecialsCTA"), { ssr: true });
 
 export const metadata = constructMetadata({
   title: "Chef's Specials & Signature Platters | Churrasco Restaurant",

@@ -268,6 +268,7 @@ export default function InteractiveMenu() {
                   src={selectedDish.image}
                   alt={selectedDish.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 40vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#100303] via-transparent to-transparent z-10" />

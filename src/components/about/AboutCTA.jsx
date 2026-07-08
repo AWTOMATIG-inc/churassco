@@ -21,6 +21,7 @@ export default function AboutCTA() {
             src={ctaBanner}
             alt="Warm atmosphere inside Churrasco steakhouse"
             fill
+            sizes="100vw"
             className="object-cover object-center"
           />
         </motion.div>

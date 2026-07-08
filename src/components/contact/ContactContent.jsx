@@ -4,11 +4,13 @@ import { useState } from "react";
 import { Branches } from "@/constants/contact_data";
 import ContactInfo from "./ContactInfo";
 import BranchDirectory from "./BranchDirectory";
-import InteractiveMap from "./InteractiveMap";
-import ContactForm from "./ContactForm";
-import QuickContact from "./QuickContact";
-import ContactFAQ from "./ContactFAQ";
-import ContactCTA from "./ContactCTA";
+import dynamic from "next/dynamic";
+
+const InteractiveMap = dynamic(() => import("./InteractiveMap"), { ssr: true });
+const ContactForm = dynamic(() => import("./ContactForm"), { ssr: true });
+const QuickContact = dynamic(() => import("./QuickContact"), { ssr: true });
+const ContactFAQ = dynamic(() => import("./ContactFAQ"), { ssr: true });
+const ContactCTA = dynamic(() => import("./ContactCTA"), { ssr: true });
 
 export default function ContactContent() {
   const [activeBranchId, setActiveBranchId] = useState("khilgaon");

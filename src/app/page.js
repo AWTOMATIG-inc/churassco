@@ -1,16 +1,18 @@
 import homeBanner from "@/assets/banners/home-banner.jpg";
 import Hero from "@/components/Hero";
 import HeroCTA from "@/components/home/HeroCTA";
-import AudioPlayer from "@/components/home/AudioPlayer";
-import BookTable from "@/components/home/BookTable";
-import BusinessLayout from "@/components/home/BusinessLayout";
-import ClientReviews from "@/components/home/ClientReviews";
-import Memories from "@/components/home/Memories";
-import ServiceSlider from "@/components/home/ServiceSlider";
-import SponsorSlide from "@/components/home/SponsorSlide";
-import UpComingEvents from "@/components/home/UpComingEvents";
-import VideoBanner from "@/components/home/VideoBanner";
 import { constructMetadata } from "@/lib/metadata";
+import dynamic from "next/dynamic";
+
+const Memories = dynamic(() => import("@/components/home/Memories"), { ssr: true });
+const SponsorSlide = dynamic(() => import("@/components/home/SponsorSlide"), { ssr: true });
+const UpComingEvents = dynamic(() => import("@/components/home/UpComingEvents"), { ssr: true });
+const VideoBanner = dynamic(() => import("@/components/home/VideoBanner"), { ssr: true });
+const ServiceSlider = dynamic(() => import("@/components/home/ServiceSlider"), { ssr: true });
+const BusinessLayout = dynamic(() => import("@/components/home/BusinessLayout"), { ssr: true });
+const BookTable = dynamic(() => import("@/components/home/BookTable"), { ssr: true });
+const ClientReviews = dynamic(() => import("@/components/home/ClientReviews"), { ssr: true });
+const AudioPlayer = dynamic(() => import("@/components/home/AudioPlayer"), { ssr: true });
 
 export const metadata = constructMetadata({
   title: "Churrasco Restaurant | Authentic Brazilian Flame-Grilled Barbecue",

@@ -28,6 +28,7 @@ export default function SpecialsHero() {
             alt="Chef's flame-grilled masterworks atmosphere"
             fill
             priority
+            sizes="100vw"
             className="object-cover object-center"
           />
         </motion.div>

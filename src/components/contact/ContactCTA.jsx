@@ -21,6 +21,7 @@ export default function ContactCTA() {
             src={ctaBanner}
             alt="Premium flame-grilled Brazilian steakhouse ambiance"
             fill
+            sizes="100vw"
             className="object-cover object-center"
           />
         </motion.div>

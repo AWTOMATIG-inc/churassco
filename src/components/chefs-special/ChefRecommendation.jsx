@@ -20,6 +20,7 @@ export default function ChefRecommendation() {
                   src={chefPortrait}
                   alt="Churrasco Signature Chef Portrait"
                   fill
+                  sizes="(max-width: 768px) 100vw, 30vw"
                   className="object-cover object-top transition-transform duration-700 hover:scale-103"
                 />
               </div>
