@@ -16,7 +16,7 @@ export default function NotFound() {
         <div className="shadow-[-2px_5px_41.5px_4px_#E8822D] p-10 rounded-md flex flex-col items-center gap-5">
           <Image src={NotFoundPng} width={500} height={500} alt="not-found" />
           <h5 className="font-bernier text-xl text-center">
-            the page you are looking for does not exist or has been remove{" "}
+            the page you are looking for does not exist or has been removed{" "}
           </h5>
           <Link
             className="bg-golden px-5 py-2 uppercase rounded-md mx-auto w-fit block mt-5 hover:bg-white hover:text-golden"

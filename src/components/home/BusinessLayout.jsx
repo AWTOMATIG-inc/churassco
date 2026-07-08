@@ -1,103 +1,125 @@
 "use client";
+
 import chickenRice from "@/assets/cards/chicken-rice.webp";
 import menuList from "@/assets/cards/menu-list.webp";
 import Image from "next/image";
 import "swiper/css/pagination";
-import { Pagination } from "swiper/modules";
+import { Pagination, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { motion } from "framer-motion";
 import TransparentButton from "../TransparentButton";
+
 const businessApi = [
   {
     id: 1,
-    title: "BEAUTIFULLY CRAFTED MENUS",
+    title: "FLAME-GRILLED SELECTIONS",
     description:
-      "Fidalgo provides you with a number of visually captivating ways to present your restaurant, bar or café menu thanks to the flexible Restaurant Menu List element & 4 predesigned menu templates",
+      "Experience the authentic heritage of Brazilian barbecue. Our premium cuts of beef, lamb, and chicken are seasoned with coarse sea salt and slow-grilled over open natural wood embers.",
     images: [menuList, chickenRice, menuList],
   },
   {
     id: 2,
-    title: "BEAUTIFULLY CRAFTED MENUS",
+    title: "TABLESIDE RODÍZIO SERVICE",
     description:
-      "Fidalgo provides you with a number of visually captivating ways to present your restaurant, bar or café menu thanks to the flexible Restaurant Menu List element & 4 predesigned menu templates",
+      "Dine in traditional style with tableside service. Our master passadores carve succulent skewers of hot, flame-kissed meats directly onto your plate, cooked exactly to your liking.",
     images: [chickenRice, menuList, chickenRice],
   },
   {
     id: 3,
-    title: "BEAUTIFULLY CRAFTED MENUS",
+    title: "GOURMET SIDES & COLD BAR",
     description:
-      "Fidalgo provides you with a number of visually captivating ways to present your restaurant, bar or café menu thanks to the flexible Restaurant Menu List element & 4 predesigned menu templates",
+      "Perfectly complement your main selections with our handcrafted side dishes. From fresh, zesty salads and warm rumali flatbreads to rich, seasoned rice bowls and house sauces.",
     images: [chickenRice, menuList, chickenRice],
   },
   {
     id: 4,
-    title: "BEAUTIFULLY CRAFTED MENUS",
+    title: "PRIVATE DINING & EVENTS",
     description:
-      "Fidalgo provides you with a number of visually captivating ways to present your restaurant, bar or café menu thanks to the flexible Restaurant Menu List element & 4 predesigned menu templates",
+      "Celebrate your special moments in style. We offer sophisticated private spaces and customizable menu options for corporate gatherings, banquets, and intimate family dinners.",
     images: [menuList, chickenRice, menuList],
   },
 ];
+
 export default function BusinessLayout() {
   return (
-    <div className="container mt-12 md:mt-8">
-      <div className="font-monthoers text-lg md:text-5xl text-center mb-14 -rotate-6 text-orange">
-        <h5>Every layout your </h5>
-        <h4 className="pl-20">business may need</h4>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        {businessApi?.map((businessItem) => (
-          <div
-            className="border-12 border-[#18282F] hover:border-[#FBE7B2] group  cursor-pointer relative "
-            key={businessItem.id}
-          >
-            <Swiper
-              spaceBetween={0}
-              slidesPerView={1}
-              loop={true}
-              autoHeight={true}
-              pagination={{
-                dynamicBullets: true,
-              }}
-              autoplay={{
-                delay: 2500,
-                disableOnInteraction: false,
-              }}
-              // onSlideChange={() => console.log("slide change")}
-              // onSwiper={(swiper) => console.log(swiper)}
-              modules={[Pagination]}
+    <section className="py-24 lg:py-36 bg-[#1a0505]/40 relative z-[2] border-t border-white/5">
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/3 right-0 w-[450px] h-[450px] bg-golden/5 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="container">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-20 lg:mb-28">
+          <span className="text-golden uppercase tracking-[0.3em] text-xs font-semibold block mb-4">
+            Culinary Craftsmanship
+          </span>
+          <h3 className="font-monthoers text-3xl md:text-5xl text-orange tracking-wider uppercase leading-tight">
+            ELEVATING THE ART OF<br />
+            <span className="text-white mt-2 block">BRAZILIAN BARBECUE</span>
+          </h3>
+          <div className="w-12 h-[1.5px] bg-golden/50 mx-auto my-6"></div>
+        </div>
+
+        {/* Elegant Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          {businessApi?.map((businessItem) => (
+            <div
+              className="group border border-golden/15 hover:border-golden/45 cursor-pointer relative overflow-hidden transition-all duration-500 rounded-3xl bg-[#100303]/80 shadow-luxury hover:shadow-glow flex flex-col"
+              key={businessItem.id}
             >
-              {businessItem.images?.map((item, index) => {
-                return (
-                  <SwiperSlide key={index} key={item.id}>
-                    <div className="!h-[400px] xl:!h-[500px]">
-                      <Image
-                        src={item}
-                        alt={item}
-                        width={500}
-                        height={500}
-                        className=" object-cover w-full !h-full"
-                      />
-                    </div>
-                  </SwiperSlide>
-                );
-              })}
-            </Swiper>
-            <div className="absolute top-0 left-0 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-orange w-full h-full p-6 md:p-14 text-black">
-              <h2 className=" text-4xl md:text-5xl font-monthoers">
-                {businessItem.title}
-              </h2>
-              <p className="mt-16 mb-10 md:mb-20 sm:text-lg lg:text-xl">
-                {businessItem.description}
-              </p>
-              <div className="w-fit mx-auto">
-                <TransparentButton
-                  className="border-2 !border-[#FBE7B2] hover:!bg-[#FBE7B2] !text-black"
-                  name="Read more"
-                />
+              {/* Swiper Image Container */}
+              <div className="relative overflow-hidden w-full h-[380px] xl:h-[460px] z-10">
+                <Swiper
+                  spaceBetween={0}
+                  slidesPerView={1}
+                  loop={true}
+                  autoHeight={false}
+                  pagination={{
+                    clickable: true,
+                  }}
+                  autoplay={{
+                    delay: 5000,
+                    disableOnInteraction: false,
+                  }}
+                  modules={[Pagination, Autoplay]}
+                  className="h-full w-full"
+                >
+                  {businessItem.images?.map((item, index) => (
+                    <SwiperSlide key={index} className="h-full">
+                      <div className="w-full h-full relative overflow-hidden">
+                        <Image
+                          src={item}
+                          alt="Churrasco beautifully crafted menu layout visual presentation"
+                          fill
+                          sizes="(max-w-1024px) 100vw, 50vw"
+                          className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-103"
+                        />
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
+
+              {/* Bottom Glass Panel (Expanded on hover) */}
+              <div className="absolute bottom-0 left-0 z-20 w-full bg-gradient-to-t from-black via-black/95 to-black/35 backdrop-blur-md border-t border-white/10 p-6 md:p-8 flex flex-col justify-end text-white transition-all duration-500 h-[45%] group-hover:h-[60%]">
+                <h4 className="text-xl md:text-2xl font-monthoers text-orange tracking-wide uppercase transition-colors duration-300 group-hover:text-golden">
+                  {businessItem.title}
+                </h4>
+                
+                <p className="mt-3 text-xs md:text-sm text-gray-300 leading-relaxed font-light font-helvetica overflow-hidden line-clamp-3 group-hover:line-clamp-none transition-all duration-500">
+                  {businessItem.description}
+                </p>
+                
+                <div className="w-fit mt-4 opacity-0 transform translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                  <TransparentButton
+                    className="border-2 !border-golden hover:!bg-golden hover:!text-black !text-white transition-colors duration-300 text-xs py-2 px-6 uppercase tracking-widest font-semibold"
+                    name="Discover Selection"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

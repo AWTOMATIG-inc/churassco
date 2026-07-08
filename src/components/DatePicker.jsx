@@ -2,7 +2,17 @@
 import "pikaday/css/pikaday.css";
 import { useEffect, useRef } from "react";
 
-const DatePicker = ({ value, onChange }) => {
+/**
+ * DatePicker component wrapping the Pikaday calendar utility.
+ * Loads Pikaday dynamically on mount to eliminate SSR hydration mismatches.
+ * 
+ * @component
+ * @param {Object} props - React props.
+ * @param {string} props.value - Selected date string (format YYYY-MM-DD).
+ * @param {Function} props.onChange - Event handler triggered when date is selected.
+ * @param {string} [props.className] - CSS style classes configuration.
+ */
+const DatePicker = ({ value, onChange, className }) => {
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -25,21 +35,25 @@ const DatePicker = ({ value, onChange }) => {
   }, [onChange]);
 
   return (
-    <div className="relative">
+    <div className="relative w-full">
       <input
         type="text"
         ref={inputRef}
         defaultValue={value}
         placeholder="Select a date"
-        className="border-b border-white/40  px-1 py-2 w-full focus:outline-none placeholder:text-white focus:border-white"
+        aria-label="Select booking date"
+        className={
+          className ||
+          "border-b border-white/40 px-1 py-2 w-full focus:outline-none placeholder:text-white focus:border-white bg-transparent"
+        }
       />
       <svg
-        className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none"
+        className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"
         xmlns="http://www.w3.org/2000/svg"
         width="18"
         height="18"
         viewBox="0 0 24 24"
-        stroke="white"
+        stroke="#bca374"
         fill="none"
         strokeWidth="2"
       >

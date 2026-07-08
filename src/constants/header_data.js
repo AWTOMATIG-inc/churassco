@@ -13,8 +13,8 @@ export const HeaderLinksMobile = [
       },
       {
         id: 2,
-        name: "Noodlles & Pasta",
-        href: "/menu/noodlles-and-pasta",
+        name: "Noodles & Pasta",
+        href: "/menu/noodles-and-pasta",
       },
       {
         id: 3,
@@ -40,6 +40,7 @@ export const HeaderLinksMobile = [
   },
   { id: 4, name: "Book A Table", href: "/book-table", isDropdown: false },
   { id: 5, name: "About Us", href: "/about-us", isDropdown: false },
+  { id: 6, name: "Contact", href: "/contact", isDropdown: false },
 ];
 export const HeaderLinks = [
   {
@@ -62,8 +63,8 @@ export const HeaderLinks = [
       },
       {
         id: 2,
-        name: "Noodlles & Pasta",
-        href: "/menu/noodlles-and-pasta",
+        name: "Noodles & Pasta",
+        href: "/menu/noodles-and-pasta",
         image: "/images/menu/Noodlles_Pasta.jpg",
       },
       {
@@ -95,4 +96,5 @@ export const HeaderLinks = [
   { id: 4, name: "Book A Table", href: "/book-table", isDropdown: false },
 
   { id: 6, name: "about us", href: "/about-us", isDropdown: false },
+  { id: 7, name: "Contact", href: "/contact", isDropdown: false },
 ];

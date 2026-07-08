@@ -1,73 +1,98 @@
 "use client";
 import serviceImage from "@/assets/home/paper-craft.webp";
 import Image from "next/image";
+import "swiper/css/pagination";
+import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+
 const servicesApi = [
   {
     id: 1,
     title: "THEY SAY",
-    client: "By Dora Johns",
+    client: "Sajid Rahman",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "The beef skewers were absolutely outstanding. Perfectly tender, seasoned with coarse salt, and sliced right at our table. Will definitely come back for more!",
     image: serviceImage,
   },
   {
     id: 2,
     title: "THEY SAY",
-    client: "By Dora Johns",
+    client: "Farzana Islam",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "An amazing dining experience. The flame-grilled chicken was juicy and flavorful, and the service was top-notch. Truly authentic Brazilian barbecue.",
     image: serviceImage,
   },
 ];
 export default function ClientReviews() {
   return (
-    <div className="container mt-8">
-      <Swiper
-        spaceBetween={0}
-        slidesPerView={1}
-        loop={true}
-        autoHeight={true}
-        pagination={{
-          clickable: true,
-        }}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
-        // onSlideChange={() => console.log("slide change")}
-        // onSwiper={(swiper) => console.log(swiper)}
-        // modules={[Autoplay]}
-      >
-        {servicesApi?.map((item) => {
-          return (
+    <section className="py-20 bg-[#100303]/10 relative z-[2]">
+      <div className="container">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-20">
+          <span className="text-golden uppercase tracking-[0.25em] text-xs font-semibold block mb-4">
+            Guest Testimonials
+          </span>
+          <h3 className="font-monthoers text-3xl md:text-4xl text-orange tracking-wider uppercase">
+            What They Say
+          </h3>
+          <div className="w-12 h-[1.5px] bg-golden/50 mx-auto my-5"></div>
+        </div>
+
+        <Swiper
+          spaceBetween={30}
+          slidesPerView={1}
+          loop={true}
+          autoHeight={false}
+          pagination={{
+            clickable: true,
+          }}
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+          }}
+          modules={[Autoplay, Pagination]}
+          className="luxury-slider-swiper"
+        >
+          {servicesApi?.map((item) => (
             <SwiperSlide key={item.id}>
-              <div className="grid md:grid-cols-2 bg-dark-brown md:min-h-[503px]">
-                <div className="hidden md:grid place-items-center relative border-r-8 border-l-8 border-orange">
+              <div className="flex flex-col md:flex-row bg-[#1a0505]/75 border border-golden/20 rounded-3xl p-6 sm:p-10 lg:p-14 gap-8 lg:gap-14 shadow-luxury items-center">
+                
+                {/* Left Side: Avatar Frame with Rotated Label */}
+                <div className="relative flex-shrink-0 border-2 border-golden/40 p-2 bg-black/40 rounded-2xl shadow-glow w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] lg:w-[260px] lg:h-[260px] overflow-hidden flex items-center justify-center">
                   <Image
                     src={item.image}
-                    alt={item.title}
-                    className="w-full h-full max-w-[700px] max-h-[500px] object-cover"
+                    alt={`Customer testimonial portrait - ${item.client}`}
+                    width={240}
+                    height={240}
+                    className="w-full h-full object-cover rounded-xl transition-transform duration-500 hover:scale-105"
                   />
-                  <p className="absolute bottom-24 lg:bottom-20 right-14 text-orange font-monthoers text-2xl md:text-3xl lg:text-4xl -rotate-12 text-center">
-                    Our gest say <br /> about us
-                  </p>
+                  <div className="absolute inset-0 bg-black/30 hover:bg-transparent transition-all duration-300 pointer-events-none" />
                 </div>
-                <div className="md:w-4/5 p-14 text-center md:text-left">
-                  <h2 className="lowercase text-4xl font-bernier text-orange">
-                    {item.title}
-                  </h2>
-                  <p className="mt-7 md:mt-9 mb-5">{item.description}</p>
-                  <p>
-                    <span className="text-orange pr-2">/</span>
-                    {item.client}
+
+                {/* Right Side: Editorial Quote */}
+                <div className="flex-1 flex flex-col justify-center space-y-4 md:space-y-6 text-center md:text-left">
+                  {/* Huge Decorative Quote Icon */}
+                  <span className="text-golden font-serif text-6xl lg:text-7xl leading-none select-none opacity-40 block h-6 md:text-left text-center">
+                    “
+                  </span>
+                  
+                  <p className="text-gray-200 text-base sm:text-lg lg:text-xl leading-relaxed italic font-light pt-2">
+                    {item.description}
                   </p>
+                  
+                  <div className="pt-4 border-t border-white/5 flex flex-col md:flex-row items-center gap-2">
+                    <span className="text-orange font-monthoers tracking-widest text-sm uppercase">/</span>
+                    <h5 className="text-white font-monthoers tracking-widest text-sm uppercase font-semibold">
+                      {item.client}
+                    </h5>
+                    <span className="text-xs text-gray-500 uppercase tracking-wider hidden md:inline">• Verified Patron</span>
+                  </div>
                 </div>
               </div>
             </SwiperSlide>
-          );
-        })}
-      </Swiper>
-    </div>
+          ))}
+        </Swiper>
+      </div>
+    </section>
   );
 }

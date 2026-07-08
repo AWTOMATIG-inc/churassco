@@ -1,44 +1,101 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-bernier: "bernier", sans-serif;
-  --font-monthoers: "monthoers", monospace;
-  --font-helvetica: "helvetica", sans-serif;
-  --font-island: "island", cursive;
+  --font-bernier: var(--font-bernier), sans-serif;
+  --font-monthoers: var(--font-monthoers), monospace;
+  --font-helvetica: var(--font-helvetica), sans-serif;
+  --font-island: var(--font-island), cursive;
   --color-brown: #801818;
   --color-orange: #e8822d;
   --color-dark-brown: #8a3324;
   --color-golden: #b9a155;
   --breakpoint-xxs: 350px;
+
+  /* Premium Design Tokens */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-premium: 0 10px 30px -5px rgba(232, 130, 45, 0.2);
+  --shadow-luxury: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(185, 161, 85, 0.15);
+  --shadow-glow: 0 0 15px rgba(232, 130, 45, 0.4);
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
 @layer components {
   .bg-body {
-    @apply bg-[linear-gradient(rgba(128,24,24,0.9),rgba(128,24,24,0.9)),url('/images/bg-layer.png')] bg-left bg-cover  bg-no-repeat;
+    background-color: #801818;
+  }
+
+  .luxury-glass {
+    @apply bg-black/80 backdrop-blur-md border border-white/10 shadow-luxury;
+  }
+
+  .luxury-border-golden {
+    @apply border-2 border-golden/55 hover:border-golden transition-all duration-300;
   }
 }
+
 @utility container {
-  @apply mx-auto max-w-none 2xl:max-w-[1440px] px-4 md:!px-10 lg:px-8;
+  @apply mx-auto max-w-none 2xl:max-w-[1440px] px-6 md:!px-12 lg:px-16;
 }
+
 @custom-variant hover (&:hover);
 
-.animate-move {
-  animation: move 2s linear infinite;
+/* Custom elegant scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
+
+::-webkit-scrollbar-track {
+  background: #1a0505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9a155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e8822d;
+}
+
+/* Base custom interactive focus classes */
+.focus-outline-premium {
+  @apply focus:outline-none focus:ring-1 focus:ring-golden/50 focus:border-golden transition-all duration-300;
+}
+
+.animate-move {
+  animation: move 2.5s linear infinite;
+}
+
 @keyframes move {
   from {
     transform: translateY(0);
   }
+
   to {
     transform: translateY(1900px);
   }
 }
+
 .animate-move2 {
-  animation: move2 2s linear infinite;
+  animation: move2 2.5s linear infinite;
 }
+
 @keyframes move2 {
   from {
     transform: translateY(1900px);
   }
+
   to {
     transform: translateY(0);
   }

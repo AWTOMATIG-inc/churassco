@@ -10,15 +10,101 @@ import ServiceSlider from "@/components/home/ServiceSlider";
 import SponsorSlide from "@/components/home/SponsorSlide";
 import UpComingEvents from "@/components/home/UpComingEvents";
 import VideoBanner from "@/components/home/VideoBanner";
+import { constructMetadata } from "@/lib/metadata";
+
+export const metadata = constructMetadata({
+  title: "Churrasco Restaurant | Authentic Brazilian Flame-Grilled Barbecue",
+  description: "Experience the rich flavor of authentic Brazilian flame-grilled barbecue at Churrasco in Khilgaon, Dhaka. Succulent meats carved at your table with premium sides.",
+  path: "/",
+});
+
 export default function Home() {
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://churrascobd.com/#organization",
+    "name": "Churrasco Restaurant",
+    "url": "https://churrascobd.com",
+    "logo": "https://churrascobd.com/images/churrasco-og.png",
+    "sameAs": [
+      "https://www.facebook.com/churrascobd",
+      "https://www.instagram.com/churrascobd"
+    ]
+  };
+
+  const webSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://churrascobd.com/#website",
+    "name": "Churrasco Restaurant",
+    "url": "https://churrascobd.com"
+  };
+
+  const restSchema = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": "https://churrascobd.com/#restaurant",
+    "name": "Churrasco Restaurant",
+    "image": "https://churrascobd.com/images/churrasco-og.png",
+    "url": "https://churrascobd.com",
+    "telephone": "01855-557586",
+    "priceRange": "$$",
+    "servesCuisine": "Brazilian barbecue, Steakhouse, Platters, Kebabs",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "566/C Khilgaon Taltola",
+      "addressLocality": "Dhaka",
+      "postalCode": "1219",
+      "addressCountry": "BD"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "23.7506925",
+      "longitude": "90.4226843"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "10:00",
+        "closes": "01:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday", "Sunday"],
+        "opens": "10:00",
+        "closes": "02:00"
+      }
+    ]
+  };
+
   return (
     <main>
-      <Hero banner={homeBanner}>
-        <div>
-          <h1 className="font-monthoers text-2xl  md:text-3xl lg:text-7xl uppercase tracking-[0.2rem] md:tracking-[0.5rem]">
-            good time great taste
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(restSchema) }}
+      />
+      <Hero banner={homeBanner} altText="Churrasco authentic Brazilian flame-grilled rodizio banner">
+        <div className="flex flex-col items-center">
+          <span className="text-golden uppercase tracking-[0.3em] text-xs md:text-sm font-semibold mb-4 block animate-pulse-slow">
+            Authentic Brazilian Steakhouse
+          </span>
+          <h1 className="font-monthoers text-4xl sm:text-5xl md:text-7xl lg:text-8xl uppercase tracking-[0.15em] leading-none text-white drop-shadow-2xl">
+            GOOD TIME<br /><span className="text-orange mt-2 block">GREAT TASTE</span>
           </h1>
-          <div className="mt-5 lg:hidden">
+          <div className="w-16 h-[1.5px] bg-golden/50 my-6 md:my-8"></div>
+          <p className="text-gray-200 text-xs md:text-sm uppercase tracking-[0.2em] max-w-xl mx-auto mb-8 hidden md:block">
+            Flame-Grilled Rodízio • Sliced Tableside • Premium Cuts
+          </p>
+          <div className="mt-2">
             <HeroCTA />
           </div>
         </div>
@@ -26,14 +112,14 @@ export default function Home() {
       <section className="bg-body relative">
         <Memories />
         <SponsorSlide />
-        <div className="hidden md:block w-[1px] h-[1450px] lg:h-[2200px] xl:h-[2525px] bg-white/20 absolute z-[1] left-[35%] top-[0%] overflow-hidden ">
+        <div className="hidden md:block w-[1px] h-full bg-white/20 absolute z-[1] left-[35%] top-[0%] overflow-hidden">
           <div className="relative h-full">
-            <span className="w-[1px] h-20 inline-block rounded-10  bg-white/60 z-10 absolute animate-move"></span>
+            <span className="w-[1px] h-20 inline-block rounded-10 bg-white/60 z-10 absolute animate-move"></span>
           </div>
         </div>
-        <div className="hidden md:block w-[1px] h-[1450px] lg:h-[2200px] xl:h-[2525px] bg-white/20 absolute z-[1] right-[35%] top-[0%] overflow-hidden">
+        <div className="hidden md:block w-[1px] h-full bg-white/20 absolute z-[1] right-[35%] top-[0%] overflow-hidden">
           <div className="relative h-full">
-            <span className="w-[1px] h-20 inline-block rounded-10  bg-white/60 z-10 absolute animate-move2"></span>
+            <span className="w-[1px] h-20 inline-block rounded-10 bg-white/60 z-10 absolute animate-move2"></span>
           </div>
         </div>
       </section>

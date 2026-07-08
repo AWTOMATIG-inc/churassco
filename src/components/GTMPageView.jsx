@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 const MENU_CATEGORIES = {
   "fish-and-platters": "Fish & Platters",
-  "noodlles-and-pasta": "Noodles & Pasta",
+  "noodles-and-pasta": "Noodles & Pasta",
   "salad-and-kebab": "Salad & Kebab",
   beverages: "Beverages",
   "bread-and-dessert": "Bread & Dessert",

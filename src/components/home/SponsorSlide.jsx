@@ -1,56 +1,62 @@
 "use client";
+
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
+import { motion } from "framer-motion";
+
 const clientLogos = [
-  {
-    id: 1,
-    logo: "/images/sponsor/band-logo.png",
-  },
-  {
-    id: 2,
-    logo: "/images/sponsor/band-logo.png",
-  },
+  { id: 1, logo: "/images/sponsor/band-logo.png" },
+  { id: 2, logo: "/images/sponsor/band-logo.png" },
   { id: 3, logo: "/images/sponsor/band-logo.png" },
   { id: 4, logo: "/images/sponsor/band-logo.png" },
   { id: 5, logo: "/images/sponsor/band-logo.png" },
-  {
-    id: 6,
-    logo: "/images/sponsor/band-logo.png",
-  },
+  { id: 6, logo: "/images/sponsor/band-logo.png" },
   { id: 7, logo: "/images/sponsor/band-logo.png" },
-  {
-    id: 8,
-    logo: "/images/sponsor/band-logo.png",
-  },
+  { id: 8, logo: "/images/sponsor/band-logo.png" },
 ];
+
 export default function SponsorSlide() {
   return (
-    <div className="mt-10 lg:mt-32 relative z-10 ">
-      <div className="text-center mt-14 w-[90%] lg:w-[60%] xl:w-[50%] mx-auto">
-        <h2 className="font-monthoers  text-2xl sm:text-3xl md:text-4xl lg:text-5xl ">
+    <div className="py-16 lg:py-24 relative z-10 border-t border-b border-golden/10 bg-[#100303]/40">
+      {/* Narrative Section Header */}
+      <div className="text-center w-[90%] lg:w-[60%] xl:w-[50%] mx-auto mb-12 lg:mb-16">
+        <motion.h2
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="font-monthoers text-xl sm:text-2xl md:text-3xl lg:text-5xl uppercase text-white tracking-widest leading-tight"
+        >
           DEDICATED TO THE ART & SCIENCE OF CONTEMPORARY CUISINE
-        </h2>
-        <h4 className="font-monthoers text-xl mt-6 sm:text-2xl md:text-3xl lg:text-4xl text-orange">
+        </motion.h2>
+        
+        <motion.h4
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.0, delay: 0.2 }}
+          className="font-monthoers text-lg sm:text-xl lg:text-2xl text-orange tracking-widest mt-4 uppercase"
+        >
           for modern restaurateurs
-        </h4>
+        </motion.h4>
       </div>
 
-      <div className="bg-dark-brown mt-10 ">
+      {/* Marquee Banner */}
+      <div className="border-t border-b border-golden/15 py-8 bg-[#1a0505]/60 backdrop-blur-sm">
         <Marquee
-          speed={50}
+          speed={45}
           gradient={false}
           autoFill={true}
-          className="container "
         >
-          <ul className=" flex gap-x-4 md:gap-x-14 items-center  !px-10  py-4">
+          <ul className="flex gap-x-12 md:gap-x-20 items-center px-4">
             {clientLogos.map((logos) => (
-              <li key={logos.id}>
+              <li key={logos.id} className="flex-shrink-0 transition-opacity duration-300 hover:opacity-100">
                 <Image
                   src={logos.logo}
-                  width={853}
-                  height={100}
-                  className={`h-full w-[753px]  object-cover  rounded-md px-4 py-2 `}
-                  alt="service-partner"
+                  width={140}
+                  height={40}
+                  className="h-8 md:h-10 w-auto object-contain opacity-60 transition-all duration-300 hover:opacity-100 brightness-0 invert"
+                  alt="service-partner logo"
                 />
               </li>
             ))}

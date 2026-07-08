@@ -1,122 +1,237 @@
+"use client";
+
 import specialPlates from "@/assets/chefs-special/special-plates.webp";
 import friedRice from "@/assets/home/fried-rice.webp";
 import saladRoti from "@/assets/home/salad-roti.webp";
 import milkTea from "@/assets/menu/milk-tea.webp";
 import HalfFlower from "@/assets/png/half-flower.png";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import TransparentButton from "../TransparentButton";
+
 export default function Memories() {
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: { staggerChildren: 0.25 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.9, ease: "easeOut" },
+    },
+  };
+
   return (
-    <div className="min-h-screen relative z-[2]">
+    <div className="relative z-[2] py-24 lg:py-36 overflow-hidden">
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/4 left-0 w-[450px] h-[450px] bg-orange/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-0 w-[350px] h-[350px] bg-golden/5 rounded-full blur-[110px] pointer-events-none" />
+
       <div className="container">
-        <div className="w-fit mx-auto text-center pt-10 lg:pt-20">
-          <Image
-            src={HalfFlower}
-            alt="Memories"
-            width={223}
-            height={107}
-            className="mx-auto w-[71px] sm:w-[100px] md:w-[140px] lg:w-[223px] h-auto"
-          />
-          <h2 className="font-bernier text-2xl md:text-3xl  lg:text-4xl lowercase text-orange pb-2 pt-2">
+        {/* Header Block */}
+        <div className="w-full max-w-4xl mx-auto text-center mb-20 lg:mb-32">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.0 }}
+            className="inline-block"
+          >
+            <Image
+              src={HalfFlower}
+              alt="Decorative Element"
+              width={100}
+              height={50}
+              className="mx-auto w-[50px] md:w-[70px] h-auto opacity-70 mb-8 hover:rotate-180 transition-transform duration-700"
+            />
+          </motion.div>
+          
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="font-monthoers text-xl sm:text-2xl lg:text-4xl text-orange tracking-[0.25em] uppercase leading-relaxed mb-4 max-w-2xl mx-auto"
+          >
             CHURRASCO IS FOR EVERYONE TO ENJOY A BEAUTIFUL MOMENT
-          </h2>
-          <h5 className="font-island text-4xl md:text-5xl">
+          </motion.h2>
+
+          <motion.h5
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, delay: 0.4 }}
+            className="font-island text-3xl md:text-5xl text-golden italic lowercase"
+          >
             For the best memories
-          </h5>
+          </motion.h5>
         </div>
-        <div className="sm:hidden mt-8">
-          <h3 className="text-orange text-center font-monthoers text-3xl lg:text-4xl">
-            CHEF’S SELECTION
-          </h3>
-          <h4 className="font-bernier lowercase text-3xl lg:text-4xl mt-4 mb-2.5">
-            Only the Finest Cuts & Flavors
-          </h4>
-        </div>
-        <div className="grid grid-cols-[7rem_1fr] xxs:grid-cols-[8rem_1fr] sm:grid-cols-[18rem_1fr]  lg:grid-cols-[20rem_1fr] gap-2 mt-10 lg:mt-20">
-          <div>
-            <h3 className="text-orange font-monthoers  text-4xl xl:text-5xl hidden sm:block">
+
+        {/* Section 1 - Chef Selection */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-28 lg:mb-48"
+        >
+          {/* Narrative Content */}
+          <div className="lg:col-span-5 space-y-6 text-center lg:text-left order-2 lg:order-1">
+            <motion.span variants={itemVariants} className="text-golden text-xs uppercase tracking-[0.35em] font-semibold block">
+              Exquisite Taste
+            </motion.span>
+            
+            <motion.h3 variants={itemVariants} className="text-white font-monthoers text-3xl md:text-5xl tracking-wider uppercase leading-none">
               CHEF’S SELECTION
-            </h3>
-            <h4 className="font-bernier lowercase text-4xl mt-7 mb-2.5 md:mt-12 md:mb-4 hidden sm:block">
+            </motion.h3>
+            
+            <motion.h4 variants={itemVariants} className="font-bernier uppercase text-xl sm:text-2xl text-orange tracking-widest">
               Only the Finest Cuts & Flavors
-            </h4>
-            <p className=" mb-8 lg:mb-28 text-[15px] xxs:text-base leading-5  lg:leading-8 lg:text-xl">
-              At Churrasco, we honor Brazilian barbecue, skewered meats
-              flame-grilled, carved at your table, and served with fresh sides
-              and warm hospitality.
-            </p>
-            <TransparentButton name="Read More" />
+            </motion.h4>
+            
+            <motion.p variants={itemVariants} className="text-gray-300 text-sm md:text-base leading-relaxed font-light font-helvetica">
+              At Churrasco, we honor Brazilian barbecue, skewered meats flame-grilled, carved at your table, and served with fresh sides and warm hospitality.
+            </motion.p>
+            
+            <motion.div variants={itemVariants} className="pt-4 flex justify-center lg:justify-start">
+              <TransparentButton
+                name="Read More"
+                className="border-2 border-orange hover:bg-orange hover:text-black transition-colors duration-300 text-xs px-8 py-3 uppercase tracking-widest font-semibold"
+              />
+            </motion.div>
           </div>
 
-          <div>
-            <div className="relative w-fit ml-auto">
-              <Image
-                src={specialPlates}
-                alt="specialPlates"
-                width={577}
-                height={1002}
-                className="w-[130px] h-[280px]  xxs:w-[175px] xxs:h-[304px] sm:w-[240px] sm:h-[360px] md:h-[450px] md:w-[300px] lg:h-[650px] lg:w-[450px] xl:h-[850px] xl:w-[577px]  ml-auto"
-              />
-              <div className="absolute bottom-1/2 left-[-44px] sm:left-[-60px] md:left-[-77px] lg:left-[-110px] xl:left-[-160px] translate-y-1/2 shadow-[4px_5px_16.1px_0px_#E8822D]">
+          {/* Graphics layout */}
+          <div className="lg:col-span-7 flex justify-center lg:justify-end order-1 lg:order-2">
+            <div className="relative w-fit">
+              {/* Primary Image in Gold Frame */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.0, ease: "easeOut" }}
+                className="border border-golden/25 p-2 bg-[#1a0505]/60 rounded-2xl shadow-luxury group overflow-hidden"
+              >
                 <Image
-                  src={saladRoti}
-                  alt="saladRoti"
-                  width={310}
-                  height={330}
-                  className="h-auto w-[85px] sm:w-[120px] md:w-[150px] lg:w-[220px] xl:w-[310px] object-cover"
+                  src={specialPlates}
+                  alt="Churrasco premium skewered cuts special platter"
+                  width={420}
+                  height={650}
+                  className="w-[200px] h-[300px] xxs:w-[240px] xxs:h-[360px] sm:w-[320px] sm:h-[480px] md:h-[550px] md:w-[380px] lg:h-[620px] lg:w-[400px] object-cover rounded-xl transition-transform duration-750 group-hover:scale-103"
+                  priority
                 />
-              </div>
+              </motion.div>
+
+              {/* Overlapping Image with Luxury Glow */}
+              <motion.div
+                initial={{ opacity: 0, x: -30, scale: 0.9 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.0, delay: 0.3, ease: "easeOut" }}
+                className="absolute bottom-1/4 left-[-20px] sm:left-[-50px] md:left-[-60px] lg:left-[-80px] border border-golden/35 p-1.5 bg-[#100303]/90 rounded-xl shadow-glow group"
+              >
+                <div className="relative overflow-hidden rounded-lg">
+                  <Image
+                    src={saladRoti}
+                    alt="Salad and Rumali flatbread served fresh at tableside"
+                    width={220}
+                    height={230}
+                    className="h-auto w-[110px] sm:w-[150px] md:w-[170px] lg:w-[200px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </motion.div>
+
+              {/* Decorative outline accents */}
+              <div className="absolute -top-3 -right-3 w-12 h-12 border-t-2 border-r-2 border-orange/40 rounded-tr-xl pointer-events-none" />
+              <div className="absolute -bottom-3 -left-3 w-12 h-12 border-b-2 border-l-2 border-orange/40 rounded-bl-xl pointer-events-none" />
             </div>
           </div>
-        </div>
-        {/* second section */}
-        <div className="sm:hidden mt-16">
-          <h3 className="text-orange text-center font-monthoers text-3xl lg:text-4xl ">
-            CHEF’S SELECTION
-          </h3>
-          <h4 className="font-bernier lowercase text-3xl lg:text-4xl mt-4 mb-2.5">
-            ONLY THE FINEST FOOD & GREAT SERVICE
-          </h4>
-        </div>
-        <div className="grid grid-cols-[1fr_8rem] xxs:grid-cols-[1fr_9rem] sm:grid-cols-[1fr_18rem]  lg:grid-cols-[1fr_20rem]  xxs:gap-10 sm:gap-2 mt-16 lg:mt-32">
-          <div>
-            <div className="relative w-fit mr-auto">
-              <Image
-                src={friedRice}
-                alt="fried-rice"
-                width={577}
-                height={1002}
-                className="w-[120px] h-[260px] xxs:w-[175px] xxs:h-[304px] sm:w-[250px] sm:h-[400px] md:h-[450px] md:w-[300px] lg:h-[650px] lg:w-[450px] xl:h-[850px] xl:w-[577px] mr-auto   "
-              />
-              <div className="absolute bottom-1/2 right-[-44px] md:right-[-84px] lg:right-[-124px] translate-y-1/2  shadow-[-4px_-5px_16.1px_0px_#E8822D]">
+        </motion.div>
+
+        {/* Section 2 - Finest Cuisine */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
+        >
+          {/* Graphics Layout */}
+          <div className="lg:col-span-7 flex justify-center lg:justify-start">
+            <div className="relative w-fit">
+              {/* Primary Image in Gold Frame */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.0, ease: "easeOut" }}
+                className="border border-golden/25 p-2 bg-[#1a0505]/60 rounded-2xl shadow-luxury group overflow-hidden"
+              >
                 <Image
-                  src={milkTea}
-                  alt="milk-tea"
-                  width={105}
-                  height={166}
-                  className="w-[100px] h-[155px] sm:w-[140px] sm:h-[175px] md:w-[170px] md:h-[205px] lg:w-[250px] lg:h-[340px] object-cover"
+                  src={friedRice}
+                  alt="Churrasco flame-grilled fried rice bowls"
+                  width={420}
+                  height={650}
+                  className="w-[200px] h-[300px] xxs:w-[240px] xxs:h-[360px] sm:w-[320px] sm:h-[480px] md:h-[550px] md:w-[380px] lg:h-[620px] lg:w-[400px] object-cover rounded-xl transition-transform duration-750 group-hover:scale-103"
                 />
-              </div>
+              </motion.div>
+
+              {/* Overlapping Image with Luxury Glow */}
+              <motion.div
+                initial={{ opacity: 0, x: 30, scale: 0.9 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.0, delay: 0.3, ease: "easeOut" }}
+                className="absolute bottom-1/4 right-[-20px] sm:right-[-50px] md:right-[-60px] lg:right-[-80px] border border-golden/35 p-1.5 bg-[#100303]/90 rounded-xl shadow-glow group"
+              >
+                <div className="relative overflow-hidden rounded-lg">
+                  <Image
+                    src={milkTea}
+                    alt="Traditional sweet milk tea refreshments"
+                    width={200}
+                    height={250}
+                    className="w-[100px] h-[150px] sm:w-[130px] sm:h-[190px] md:w-[150px] md:h-[210px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </motion.div>
+
+              {/* Decorative outline accents */}
+              <div className="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2 border-orange/40 rounded-tl-xl pointer-events-none" />
+              <div className="absolute -bottom-3 -right-3 w-12 h-12 border-b-2 border-r-2 border-orange/40 rounded-br-xl pointer-events-none" />
             </div>
           </div>
-          <div className="text-right">
-            <h3 className="text-orange font-monthoers text-4xl xl:text-5xl hidden sm:block">
-              CHEF’S SELECTION
-            </h3>
-            <h4 className="font-bernier lowercase text-4xl mt-7 mb-2.5 md:mt-12 md:mb-4 hidden sm:block">
-              Only the Finest Cuts & Flavors
-            </h4>
-            <p className=" mb-8 lg:mb-28 text-[15px] xxs:text-base leading-5  lg:leading-8  lg:text-xl">
-              At Churrasco, we honor Brazilian barbecue, skewered meats
-              flame-grilled, carved at your table, and served with fresh sides
-              and warm hospitality.
-            </p>
-            <TransparentButton
-              name="Read More"
-              className="ml-auto w-fit block"
-            />
+
+          {/* Narrative Content */}
+          <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
+            <motion.span variants={itemVariants} className="text-golden text-xs uppercase tracking-[0.35em] font-semibold block">
+              Gourmet Standard
+            </motion.span>
+            
+            <motion.h3 variants={itemVariants} className="text-white font-monthoers text-3xl md:text-5xl tracking-wider uppercase leading-none">
+              FINEST CUISINE
+            </motion.h3>
+            
+            <motion.h4 variants={itemVariants} className="font-bernier uppercase text-xl sm:text-2xl text-orange tracking-widest">
+              ONLY THE FINEST FOOD & GREAT SERVICE
+            </motion.h4>
+            
+            <motion.p variants={itemVariants} className="text-gray-300 text-sm md:text-base leading-relaxed font-light font-helvetica">
+              At Churrasco, we honor Brazilian barbecue, skewered meats flame-grilled, carved at your table, and served with fresh sides and warm hospitality.
+            </motion.p>
+            
+            <motion.div variants={itemVariants} className="pt-4 flex justify-center lg:justify-start">
+              <TransparentButton
+                name="Read More"
+                className="border-2 border-orange hover:bg-orange hover:text-black transition-colors duration-300 text-xs px-8 py-3 uppercase tracking-widest font-semibold"
+              />
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ export default function sitemap() {
     "/menu/beverages",
     "/menu/bread-and-dessert",
     "/menu/fish-and-platters",
-    "/menu/noodlles-and-pasta",
+    "/menu/noodles-and-pasta",
     "/menu/salad-and-kebab",
   ];
 

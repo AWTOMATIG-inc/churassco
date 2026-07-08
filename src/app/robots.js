@@ -3,7 +3,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: [],
+      disallow: ["/admin", "/dashboard", "/api", "/auth"],
     },
     sitemap: "https://churrascobd.com/sitemap.xml",
   };
