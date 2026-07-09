@@ -1,16 +1,6 @@
 import SpecialsHero from "@/components/chefs-special/SpecialsHero";
+import SpecialsClientSections from "@/components/chefs-special/SpecialsClientSections";
 import { constructMetadata } from "@/lib/metadata";
-import dynamic from "next/dynamic";
-
-const SpecialsPhilosophy = dynamic(() => import("@/components/chefs-special/SpecialsPhilosophy"), { ssr: true });
-const FeaturedDishes = dynamic(() => import("@/components/chefs-special/FeaturedDishes"), { ssr: true });
-const SeasonalCollection = dynamic(() => import("@/components/chefs-special/SeasonalCollection"), { ssr: true });
-const IngredientsStory = dynamic(() => import("@/components/chefs-special/IngredientsStory"), { ssr: true });
-const InteractiveMenu = dynamic(() => import("@/components/chefs-special/InteractiveMenu"), { ssr: true });
-const ChefRecommendation = dynamic(() => import("@/components/chefs-special/ChefRecommendation"), { ssr: true });
-const PairingSuggestions = dynamic(() => import("@/components/chefs-special/PairingSuggestions"), { ssr: true });
-const SpecialsTestimonials = dynamic(() => import("@/components/chefs-special/SpecialsTestimonials"), { ssr: true });
-const SpecialsCTA = dynamic(() => import("@/components/chefs-special/SpecialsCTA"), { ssr: true });
 
 export const metadata = constructMetadata({
   title: "Chef's Specials & Signature Platters | Churrasco Restaurant",
@@ -37,17 +27,8 @@ export default async function ChefsSpecial() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      {/* Redesigned Premium Chef's Specials Page Structure */}
       <SpecialsHero />
-      <SpecialsPhilosophy />
-      <FeaturedDishes />
-      <SeasonalCollection />
-      <IngredientsStory />
-      <InteractiveMenu />
-      <ChefRecommendation />
-      <PairingSuggestions />
-      <SpecialsTestimonials />
-      <SpecialsCTA />
+      <SpecialsClientSections />
     </main>
   );
 }

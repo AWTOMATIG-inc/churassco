@@ -123,7 +123,6 @@ export default function Memories() {
                   width={420}
                   height={650}
                   className="w-[200px] h-[300px] xxs:w-[240px] xxs:h-[360px] sm:w-[320px] sm:h-[480px] md:h-[550px] md:w-[380px] lg:h-[620px] lg:w-[400px] object-cover rounded-xl transition-transform duration-750 group-hover:scale-103"
-                  priority
                 />
               </motion.div>
 

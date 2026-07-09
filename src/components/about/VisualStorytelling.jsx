@@ -67,7 +67,6 @@ export default function VisualStorytelling() {
                   fill
                   sizes="(max-w-768px) 100vw, 30vw"
                   className="object-cover transition-transform duration-700 hover:scale-105"
-                  priority
                 />
               </div>
             </motion.div>

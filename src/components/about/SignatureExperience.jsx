@@ -70,7 +70,6 @@ export default function SignatureExperience() {
                   fill
                   sizes="(max-w-768px) 100vw, 45vw"
                   className="object-cover transition-transform duration-700 hover:scale-105"
-                  priority
                 />
               </div>
               

@@ -55,7 +55,8 @@ export default function SponsorSlide() {
                   src={logos.logo}
                   width={140}
                   height={40}
-                  className="h-8 md:h-10 w-auto object-contain opacity-60 transition-all duration-300 hover:opacity-100 brightness-0 invert"
+                  className="h-8 md:h-10 object-contain opacity-60 transition-all duration-300 hover:opacity-100 brightness-0 invert"
+                  style={{ width: "auto", height: "auto" }}
                   alt="service-partner logo"
                 />
               </li>

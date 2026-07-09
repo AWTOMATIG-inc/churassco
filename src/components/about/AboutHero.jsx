@@ -18,8 +18,8 @@ export default function AboutHero() {
       {/* Background Image Container */}
       <div className="absolute inset-0 z-0 select-none">
         <motion.div
-          initial={{ scale: 1.15, opacity: 0 }}
-          animate={{ scale: 1.0, opacity: 1 }}
+          initial={{ scale: 1.15 }}
+          animate={{ scale: 1.0 }}
           transition={{ duration: 1.8, ease: "easeOut" }}
           className="relative w-full h-full"
         >

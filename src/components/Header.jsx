@@ -75,9 +75,10 @@ export default function Header() {
             alt="Churrasco Logo"
             width={240}
             height={64}
-            className={`transition-all duration-500 w-auto ${
+            className={`transition-all duration-500 ${
               scrolled ? "h-10 md:h-12" : "h-12 md:h-16"
             }`}
+            style={{ width: "auto", height: "auto" }}
             priority
           />
         </Link>

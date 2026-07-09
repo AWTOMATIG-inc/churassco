@@ -78,7 +78,8 @@ export default function Footer() {
               alt="Churrasco Brand Signature"
               width={200}
               height={54}
-              className="w-auto h-8 opacity-95"
+              className="h-8 opacity-95"
+              style={{ width: "auto", height: "auto" }}
             />
           </div>
         </div>

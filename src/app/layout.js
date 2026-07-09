@@ -2,7 +2,7 @@ import GTMPageView from "@/components/GTMPageView";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HeaderContextProvider from "@/context/HeaderContextProvider";
-import { GoogleTagManager } from "@next/third-parties/google";
+import DeferredGTM from "@/components/DeferredGTM";
 import localFont from "next/font/local";
 import { Island_Moments } from "next/font/google";
 import { constructMetadata } from "@/lib/metadata";
@@ -76,7 +76,7 @@ export const metadata = constructMetadata({
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${bernier.variable} ${helvetica.variable} ${monthoers.variable} ${island.variable}`}>
-      <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+      <DeferredGTM gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
       <body className={`bg-brown font-helvetica text-white antialiased`}>
         <HeaderContextProvider>
           <GTMPageView />

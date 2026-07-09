@@ -4,13 +4,14 @@ import { useState } from "react";
 import { Branches } from "@/constants/contact_data";
 import ContactInfo from "./ContactInfo";
 import BranchDirectory from "./BranchDirectory";
+import LazySection from "@/components/LazySection";
 import dynamic from "next/dynamic";
 
-const InteractiveMap = dynamic(() => import("./InteractiveMap"), { ssr: true });
-const ContactForm = dynamic(() => import("./ContactForm"), { ssr: true });
-const QuickContact = dynamic(() => import("./QuickContact"), { ssr: true });
-const ContactFAQ = dynamic(() => import("./ContactFAQ"), { ssr: true });
-const ContactCTA = dynamic(() => import("./ContactCTA"), { ssr: true });
+const InteractiveMap = dynamic(() => import("./InteractiveMap"), { ssr: false });
+const ContactForm = dynamic(() => import("./ContactForm"), { ssr: false });
+const QuickContact = dynamic(() => import("./QuickContact"), { ssr: false });
+const ContactFAQ = dynamic(() => import("./ContactFAQ"), { ssr: false });
+const ContactCTA = dynamic(() => import("./ContactCTA"), { ssr: false });
 
 export default function ContactContent() {
   const [activeBranchId, setActiveBranchId] = useState("khilgaon");
@@ -41,19 +42,29 @@ export default function ContactContent() {
       />
 
       {/* 4. Interactive Map display */}
-      <InteractiveMap branch={activeBranch} />
+      <LazySection placeholderHeight="600px">
+        <InteractiveMap branch={activeBranch} />
+      </LazySection>
 
       {/* 5. Contact Form */}
-      <ContactForm />
+      <LazySection placeholderHeight="500px">
+        <ContactForm />
+      </LazySection>
 
       {/* 6. Quick Contact Actions */}
-      <QuickContact />
+      <LazySection placeholderHeight="300px">
+        <QuickContact />
+      </LazySection>
 
       {/* 7. Contact FAQs */}
-      <ContactFAQ />
+      <LazySection placeholderHeight="500px">
+        <ContactFAQ />
+      </LazySection>
 
       {/* 8. Call to Action */}
-      <ContactCTA />
+      <LazySection placeholderHeight="300px">
+        <ContactCTA />
+      </LazySection>
     </>
   );
 }
