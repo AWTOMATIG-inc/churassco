@@ -9,7 +9,6 @@ const ChefStory = dynamic(() => import("@/components/about/ChefStory"), { ssr: f
 const Timeline = dynamic(() => import("@/components/about/Timeline"), { ssr: false });
 const CoreValues = dynamic(() => import("@/components/about/CoreValues"), { ssr: false });
 const TrustStats = dynamic(() => import("@/components/about/TrustStats"), { ssr: false });
-const GuestTestimonials = dynamic(() => import("@/components/about/GuestTestimonials"), { ssr: false });
 const Awards = dynamic(() => import("@/components/about/Awards"), { ssr: false });
 const Sustainability = dynamic(() => import("@/components/about/Sustainability"), { ssr: false });
 const AboutCTA = dynamic(() => import("@/components/about/AboutCTA"), { ssr: false });
@@ -41,9 +40,6 @@ export default function AboutClientSections() {
       </LazySection>
       <LazySection placeholderHeight="200px">
         <TrustStats />
-      </LazySection>
-      <LazySection placeholderHeight="400px">
-        <GuestTestimonials />
       </LazySection>
       <LazySection placeholderHeight="300px">
         <Awards />

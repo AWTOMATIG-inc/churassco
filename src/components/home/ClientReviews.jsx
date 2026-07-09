@@ -9,17 +9,33 @@ const servicesApi = [
   {
     id: 1,
     title: "THEY SAY",
-    client: "Sajid Rahman",
+    client: "Tasnuva Shristi",
     description:
-      "The beef skewers were absolutely outstanding. Perfectly tender, seasoned with coarse salt, and sliced right at our table. Will definitely come back for more!",
+      "Still not sure how people do not rush there. It's just perfect. The price, food, ambience. Everything is perfect!!",
     image: serviceImage,
   },
   {
     id: 2,
     title: "THEY SAY",
-    client: "Farzana Islam",
+    client: "Aanchal Rahman",
     description:
-      "An amazing dining experience. The flame-grilled chicken was juicy and flavorful, and the service was top-notch. Truly authentic Brazilian barbecue.",
+      "I tried their chicken reshmi kabab,rumali ruti,coconut ice cream,pasta. The taste of everything was very good specially I really loved the coconut ice cream. Their ambience was calm and great. It's a photogenic restaurant. The behavior of the staffs is also very good and humble.",
+    image: serviceImage,
+  },
+   {
+    id: 3,
+    title: "THEY SAY",
+    client: "Shakibuzzaman Tarafder",
+    description:
+      "One of the popular restaurant in the Dhaka city that is churrasco. All the food was so delicious. They focus on their quality very well. I tried all their items through multiple vists.",
+    image: serviceImage,
+  },
+   {
+    id: 4,
+    title: "THEY SAY",
+    client: "Sinthia Ferdous",
+    description:
+      "The food was good,tasty and nicely presented. The staff were attentive, and made us feel welcome. Atmosphere was cozy, clean and great vibes overall.",
     image: serviceImage,
   },
 ];
@@ -51,14 +67,14 @@ export default function ClientReviews() {
             disableOnInteraction: false,
           }}
           modules={[Autoplay, Pagination]}
-          className="luxury-slider-swiper"
+          className="luxury-slider-swiper rounded-3xl"
         >
           {servicesApi?.map((item) => (
             <SwiperSlide key={item.id}>
-              <div className="flex flex-col md:flex-row bg-[#1a0505]/75 border border-golden/20 rounded-3xl p-6 sm:p-10 lg:p-14 gap-8 lg:gap-14 shadow-luxury items-center">
+              <div className="flex flex-col md:flex-row bg-[#1a0505]/75 rounded-3xl p-6 sm:p-10 lg:p-14 gap-8 lg:gap-14 items-center">
                 
                 {/* Left Side: Avatar Frame with Rotated Label */}
-                <div className="relative flex-shrink-0 border-2 border-golden/40 p-2 bg-black/40 rounded-2xl shadow-glow w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] lg:w-[260px] lg:h-[260px] overflow-hidden flex items-center justify-center">
+                <div className="relative flex-shrink-0 p-2 bg-black/40 rounded-2xl shadow-glow w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] lg:w-[260px] lg:h-[260px] overflow-hidden flex items-center justify-center">
                   <Image
                     src={item.image}
                     alt={`Customer testimonial portrait - ${item.client}`}
@@ -81,11 +97,9 @@ export default function ClientReviews() {
                   </p>
                   
                   <div className="pt-4 border-t border-white/5 flex flex-col md:flex-row items-center gap-2">
-                    <span className="text-orange font-monthoers tracking-widest text-sm uppercase">/</span>
                     <h5 className="text-white font-monthoers tracking-widest text-sm uppercase font-semibold">
                       {item.client}
                     </h5>
-                    <span className="text-xs text-gray-500 uppercase tracking-wider hidden md:inline">• Verified Patron</span>
                   </div>
                 </div>
               </div>

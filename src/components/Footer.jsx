@@ -85,19 +85,13 @@ export default function Footer() {
         </div>
 
         {/* Footer Bottom Bar */}
-        <div className="flex flex-col lg:flex-row items-center justify-between pt-4 border-t border-white/5 text-[11px] text-gray-500 gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-orange font-semibold tracking-wider mr-1 text-[10px]">ORDER PARTNERS:</span>
-            <span className="px-2 py-0.5 border border-white/10 rounded-sm hover:border-golden hover:text-white transition-colors duration-300 cursor-default">PATHAO</span>
-            <span className="px-2 py-0.5 border border-white/10 rounded-sm hover:border-golden hover:text-white transition-colors duration-300 cursor-default">FOODPANDA</span>
-            <span className="px-2 py-0.5 border border-white/10 rounded-sm hover:border-golden hover:text-white transition-colors duration-300 cursor-default">FOODIE</span>
-          </div>
+        <div className="flex flex-col lg:flex-row items-center justify-center pt-4 text-[12px] text-golden gap-4">
 
           <p className="text-center lg:text-right">
             &copy; {new Date().getFullYear()} Churrasco. All Rights Reserved. Powered by{" "}
             <a
               href="https://awtomatig.com/"
-              className="hover:underline hover:text-orange transition-colors duration-300"
+              className="transition-colors duration-300 text-[#02D5E7] hover:text-[#02D5E7]/80"
               target="_blank"
               rel="noopener noreferrer"
             >

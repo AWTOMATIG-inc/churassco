@@ -33,7 +33,7 @@ export default function AboutHero() {
           />
         </motion.div>
         {/* Editorial Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#100303] via-[#100303]/45 to-black/75 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#100303] via-[#100303]/45 to-black/75 backdrop-blur-[5px] z-10" />
         <div className="absolute inset-0 bg-radial-gradient from-transparent to-[#100303]/85 z-10" />
       </div>
 

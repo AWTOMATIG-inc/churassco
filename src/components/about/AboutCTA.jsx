@@ -25,7 +25,7 @@ export default function AboutCTA() {
             className="object-cover object-center"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#100303] via-black/65 to-[#100303] z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#100303] via-black/65 to-[#100303] z-10 backdrop-blur-[4px]" />
       </div>
 
       <div className="relative z-20 container mx-auto px-6 text-center max-w-4xl">

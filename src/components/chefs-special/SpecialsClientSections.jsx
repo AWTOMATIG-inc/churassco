@@ -40,9 +40,6 @@ export default function SpecialsClientSections() {
       <LazySection placeholderHeight="400px">
         <PairingSuggestions />
       </LazySection>
-      <LazySection placeholderHeight="400px">
-        <SpecialsTestimonials />
-      </LazySection>
       <LazySection placeholderHeight="300px">
         <SpecialsCTA />
       </LazySection>

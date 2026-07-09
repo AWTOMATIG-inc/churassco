@@ -16,20 +16,20 @@ export const Branches = [
     isComingSoon: false
   },
   {
-    id: "gulshan",
-    name: "Gulshan (Signature Atelier)",
+    id: "Dhanmondi",
+    name: "Dhanmondi (Signature Atelier)",
     tagline: "Private Dining & Exclusivity",
-    address: "Plot 12, Road 45, Gulshan 2, Dhaka 1212, Bangladesh",
-    phone: "01855-557587",
+    address: "2nd floor, 754/B Satmasjid Road, Dhaka 1205",
+    phone: "01820518629",
     email: "gulshan@churrascobd.com",
     hours: [
       { days: "Tuesday – Sunday", time: "12:00 PM – 11:30 PM" },
       { days: "Monday", time: "Closed for Private Events" }
     ],
-    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.1558237930815!2d90.41249767630132!3d23.77747997865249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7a0f70deb73%3A0x30c30a2a3e0f7f32!2sGulshan%202%2C%20Dhaka%201212!5e0!3m2!1sen!2sbd!4v1719280000000!5m2!1sen!2sbd",
-    mapDirectionUrl: "https://maps.google.com",
+    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29217.905407708382!2d90.35485372183142!3d23.73888459848775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b90015ea2161%3A0x32718c1454f85ace!2sChurrasco%20Dhanmondi!5e0!3m2!1sen!2sbd!4v1783590500525!5m2!1sen!2sbd",
+    mapDirectionUrl: "https://maps.app.goo.gl/w2MqK19J1deWk9Jw6",
     image: "/images/churassco-location.webp", // Reuse location picture for brand consistency
-    isComingSoon: true
+    isComingSoon: false
   }
 ];
 
