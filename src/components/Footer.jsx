@@ -1,6 +1,11 @@
 import churasscoLogo from "@/assets/logo/churassco-logo.png";
 import Image from "next/image";
 import { OrangeRectIcon } from "./SvgIcons";
+import { FaPhone } from "react-icons/fa6";
+import { MdEmail } from "react-icons/md";
+import { FaFacebook , FaInstagram  } from "react-icons/fa";
+
+
 
 export default function Footer() {
   return (
@@ -16,22 +21,20 @@ export default function Footer() {
             </p>
             <div className="flex gap-4 pt-2">
               <a
-                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-golden transition-colors duration-300 group"
+                className="flex items-center gap-1.5 text-xl text-gray-400 hover:text-golden transition-colors duration-300 group"
                 href="https://www.facebook.com/churrascobd"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <OrangeRectIcon className="size-2 opacity-60 group-hover:rotate-45 transition-transform duration-300" />
-                <span>FACEBOOK</span>
+                <FaFacebook className="text-golden hover:text-orange" />  
               </a>
               <a
-                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-golden transition-colors duration-300 group"
+                className="flex items-center gap-1.5 text-xl text-gray-400 hover:text-orange transition-colors duration-300 group"
                 href="https://www.instagram.com/churrascobd"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <OrangeRectIcon className="size-2 opacity-60 group-hover:rotate-45 transition-transform duration-300" />
-                <span>INSTAGRAM</span>
+                <FaInstagram className="text-golden hover:text-orange" />
               </a>
             </div>
           </div>
@@ -42,14 +45,14 @@ export default function Footer() {
             <div className="text-sm text-gray-300 space-y-2">
               <p className="font-medium text-white">Churrasco Dhaka</p>
               <p className="text-gray-400">566/C Khilgaon Taltola, Dhaka 1219, Bangladesh</p>
-              <p className="pt-2">
-                <span className="text-orange mr-2">T:</span>
+              <div className="flex gap-2 items-center">
+                <FaPhone className="text-golden text-lg" />
                 <a href="tel:01855-557586" className="hover:text-golden transition-colors duration-300">01855-557586</a>
-              </p>
-              <p>
-                <span className="text-orange mr-2">E:</span>
+              </div>
+              <div className="flex gap-2 items-center">
+                <MdEmail className="text-golden text-lg" />
                 <a href="mailto:churrascokhilgaon@gmail.com" className="hover:text-golden transition-colors duration-300 break-all">churrascokhilgaon@gmail.com</a>
-              </p>
+              </div>
             </div>
           </div>
 
